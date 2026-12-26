@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#7c3aed">
+<meta name="description" content="嗨，我是江頭！喜歡寫程式、整理開發筆記，把踩過的坑分享給剛好需要的人。">
+<title>嗨，我是江頭！｜江頭的筆記小基地</title>
+<style>
+:root{
+  --bg:#fffaf3;
+  --ink:#1e1b4b;
+  --muted:#52527a;
+  --card:#ffffff;
+  --violet:#7c3aed;
+  --violet-soft:#ede9fe;
+  --mango:#ffd166;
+  --peach:#ffedd5;
+  --pink:#fb7185;
+  --pink-soft:#ffe4e6;
+  --sky:#38bdf8;
+  --sky-soft:#e0f2fe;
+  --mint:#34d399;
+  --mint-soft:#d1fae5;
+  --border:2.5px solid #1e1b4b;
+  --sans:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  background-image:
+    radial-gradient(#fcd34d 1.6px, transparent 1.6px),
+    radial-gradient(#c4b5fd 1.6px, transparent 1.6px);
+  background-size:36px 36px;
+  background-position:0 0, 18px 18px;
+  color:var(--ink);
+  font:16px/1.7 var(--sans);
+  padding:40px 18px 52px;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:580px;margin:0 auto;display:grid;gap:22px}
+
+/* Profile Card */
+.card{
+  background:var(--card);
+  border:var(--border);
+  border-radius:24px;
+  padding:28px 26px 26px;
+  box-shadow:6px 6px 0 #c4b5fd;
+  position:relative;
+}
+.hero-top{
+  display:flex;align-items:center;gap:18px;margin-bottom:16px;
+}
+.mascot-btn{
+  position:relative;flex-shrink:0;
+  width:92px;height:92px;padding:0;
+  border:var(--border);border-radius:24px;
+  background:linear-gradient(145deg,#fef3c7,#fde68a);
+  box-shadow:4px 4px 0 #1e1b4b;
+  cursor:pointer;display:grid;place-items:center;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1);
+}
+.mascot-btn:hover{transform:translate(-1px,-2px) rotate(-3deg)}
+.mascot-btn:active{transform:translate(2px,2px) scale(.96)}
+.mascot-btn.boing{animation:boing .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes boing{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.12) rotate(5deg)}
+  65%{transform:scale(.95) rotate(-4deg)}
+  100%{transform:scale(1)}
+}
+.mascot-btn svg{width:76px;height:76px;display:block}
+.eye{transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.poke-tip{
+  position:absolute;bottom:-10px;right:-8px;
+  background:var(--violet);color:#fff;
+  font:700 10.5px var(--sans);
+  padding:2px 7px;border-radius:999px;border:2px solid #1e1b4b;
+  white-space:nowrap;
+}
+.speech{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--violet-soft);color:var(--ink);
+  border:2px solid #1e1b4b;border-radius:14px 14px 14px 4px;
+  padding:5px 12px;font-size:13px;font-weight:700;
+  margin-bottom:8px;
+  box-shadow:2px 2px 0 #1e1b4b;
+}
+h1{margin:0;font-size:28px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+h1 .hi{color:var(--violet)}
+.subtitle{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.bio{margin:0 0 16px;font-size:15.5px;color:#312e59}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.stickers li{
+  font:700 12.5px var(--sans);
+  padding:4px 12px;border-radius:999px;
+  border:2px solid #1e1b4b;
+}
+.stickers li:nth-child(1){background:var(--violet-soft)}
+.stickers li:nth-child(2){background:var(--sky-soft)}
+.stickers li:nth-child(3){background:var(--mint-soft)}
+.stickers li:nth-child(4){background:var(--peach)}
+
+/* Link Hub */
+.sec-title{
+  display:inline-flex;align-items:center;gap:6px;
+  font:800 13px var(--sans);letter-spacing:.04em;
+  background:#fff;border:2px solid #1e1b4b;border-radius:999px;
+  padding:4px 14px;margin-bottom:12px;
+  box-shadow:3px 3px 0 #1e1b4b;
+}
+.links{display:grid;gap:12px}
+.link-card{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#fff;border:var(--border);border-radius:18px;
+  padding:15px 18px;
+  box-shadow:5px 5px 0 #1e1b4b;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s ease;
+}
+.link-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1e1b4b}
+.link-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1e1b4b}
+.link-card.soon{opacity:.82;cursor:default;box-shadow:4px 4px 0 #94a3b8}
+.link-card.soon:hover{transform:none;box-shadow:4px 4px 0 #94a3b8}
+.link-left{display:flex;align-items:center;gap:14px;min-width:0}
+.icon-box{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  border:2px solid #1e1b4b;display:grid;place-items:center;font-size:21px;
+}
+.icon-box.blog{background:var(--sky-soft)}
+.icon-box.gh{background:var(--violet-soft)}
+.icon-box.yt{background:var(--pink-soft)}
+.link-title{font-weight:800;font-size:16px;display:block;line-height:1.3}
+.link-sub{font-size:13px;color:var(--muted);display:block;margin-top:2px}
+.go-pill{
+  font:800 13px var(--mono);padding:5px 11px;border-radius:999px;
+  border:2px solid #1e1b4b;background:var(--mango);flex-shrink:0;
+}
+.go-pill.soon-pill{background:#f1f5f9;color:var(--muted)}
+
+/* Coffee Card */
+.coffee{
+  background:linear-gradient(160deg,#fff3c4,#ffe4b5);
+  border:var(--border);border-radius:24px;
+  padding:26px;
+  box-shadow:6px 6px 0 #fb7185;
+}
+.coffee-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.coffee-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;border:2px solid #1e1b4b;border-radius:999px;
+  padding:3px 12px;font:800 12px var(--mono);
+}
+.cup-bounce{font-size:30px;display:inline-block;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.cup-bounce.pop{transform:scale(1.28) rotate(-10deg)}
+.coffee h2{margin:0 0 6px;font-size:22px;font-weight:900}
+.coffee p{margin:0 0 14px;font-size:14.5px;color:#3f2d20}
+.cup-choices{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;
+}
+.cup-opt{
+  background:#fff;border:2px solid #1e1b4b;border-radius:12px;
+  padding:8px 6px;text-align:center;cursor:pointer;
+  font:800 12.5px var(--sans);color:var(--ink);
+  box-shadow:2px 2px 0 #1e1b4b;
+  transition:transform .12s ease, background .12s ease;
+}
+.cup-opt span{display:block;font:700 11px var(--mono);color:var(--muted);margin-top:2px}
+.cup-opt:hover{transform:translateY(-2px)}
+.cup-opt.active{background:var(--violet);color:#fff}
+.cup-opt.active span{color:#ede9fe}
+.cup-react{
+  background:#fff;border:2px dashed #1e1b4b;border-radius:12px;
+  padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--ink);
+  margin-bottom:14px;text-align:center;
+}
+.coffee-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px 18px;border-radius:14px;
+  background:var(--ink);color:#fff;
+  border:2.5px solid #1e1b4b;
+  font-weight:800;font-size:15.5px;
+  box-shadow:4px 4px 0 var(--violet);
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+.coffee-btn:hover{transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--violet)}
+.coffee-note{margin:10px 0 0;font-size:12.5px;color:#6b4f3b;text-align:center;font-weight:600}
+
+footer{text-align:center;font-size:13px;color:var(--muted);font-weight:600;padding-top:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+@media(max-width:520px){
+  body{padding:24px 14px 40px}
+  .hero-top{flex-direction:column;align-items:flex-start}
+  .cup-choices{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.eye,.mascot-btn.boing{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-label="江頭自我介紹">
+    <div class="hero-top">
+      <button class="mascot-btn" id="mascotBtn" type="button" aria-label="點一下江頭吉祥物換一句話">
+        <svg viewBox="0 0 96 96" role="img" aria-label="戴圓框眼鏡的可愛貓咪吉祥物">
+          <path d="M22 34 L18 14 L38 24 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 30 L22 20 L33 25 Z" fill="#fda4af"/>
+          <path d="M74 34 L78 14 L58 24 Z" fill="#ffffff" stroke="#1e1b4b" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M72 30 L74 20 L63 25 Z" fill="#fda4af"/>
+          <rect x="16" y="24" width="64" height="54" rx="26" fill="#ffffff" stroke="#1e1b4b" stroke-width="4"/>
+          <ellipse cx="27" cy="56" rx="5.5" ry="3.5" fill="#fda4af" opacity=".8"/>
+          <ellipse cx="69" cy="56" rx="5.5" ry="3.5" fill="#fda4af" opacity=".8"/>
+          <circle cx="35" cy="48" r="9.5" fill="#e0f2fe" fill-opacity=".55" stroke="#1e1b4b" stroke-width="3.2"/>
+          <circle cx="61" cy="48" r="9.5" fill="#e0f2fe" fill-opacity=".55" stroke="#1e1b4b" stroke-width="3.2"/>
+          <line x1="44.5" y1="48" x2="51.5" y2="48" stroke="#1e1b4b" stroke-width="3.2"/>
+          <circle class="eye" cx="35" cy="48" r="3.4" fill="#1e1b4b"/>
+          <circle class="eye" cx="61" cy="48" r="3.4" fill="#1e1b4b"/>
+          <path d="M44 58 Q48 63 52 58" fill="none" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M84 12 L86 18 L92 20 L86 22 L84 28 L82 22 L76 20 L82 18 Z" fill="#7c3aed"/>
+        </svg>
+        <span class="poke-tip">點我一下!</span>
+      </button>
+      <div>
+        <div class="speech" id="speechBubble" aria-live="polite">✨ 希望今天的筆記能幫你少踩一個坑！</div>
+        <h1>嗨，我是<span class="hi">江頭</span>！</h1>
+        <p class="subtitle">喜歡寫程式、記筆記，也樂於幫大家解決疑難雜症</p>
+      </div>
+    </div>
+
+    <p class="bio">平常在開發路上遇到各種怪問題或學到好用的技巧時，習慣把排查過程寫成好懂的個人筆記和小範例。如果路過的你剛好卡關，希望這裡的分享能幫上忙！</p>
+
+    <ul class="stickers" aria-label="個人特色">
+      <li>📝 個人筆記</li>
+      <li>🛠️ 排錯分享</li>
+      <li>🤝 樂於助人</li>
+      <li>☕ 咖啡續命</li>
+    </ul>
+  </section>
+
+  <section aria-label="傳送門連結">
+    <div class="sec-title">🧭 江頭的傳送門</div>
+    <div class="links">
+      <a class="link-card" href="https://junyuweb.blogspot.com/" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="icon-box blog" aria-hidden="true">📝</span>
+          <div>
+            <span class="link-title">江頭技術分享（Blogger）</span>
+            <span class="link-sub">日常工作踩坑紀錄、疑難雜症解法與個人學習筆記</span>
+          </div>
+        </div>
+        <span class="go-pill">GO →</span>
+      </a>
+
+      <a class="link-card" href="https://github.com/junyu-jiang" target="_blank" rel="noopener">
+        <div class="link-left">
+          <span class="icon-box gh" aria-hidden="true">🐙</span>
+          <div>
+            <span class="link-title">GitHub 範例小倉庫</span>
+            <span class="link-sub">搭配筆記整理的小範例與實用程式碼</span>
+          </div>
+        </div>
+        <span class="go-pill">GO →</span>
+      </a>
+
+      <div class="link-card soon" aria-label="YouTube 分享頻道籌備中">
+        <div class="link-left">
+          <span class="icon-box yt" aria-hidden="true">🎬</span>
+          <div>
+            <span class="link-title">YouTube 分享頻道</span>
+            <span class="link-sub">把實用解法與開發小心得拍成輕鬆影片</span>
+          </div>
+        </div>
+        <span class="go-pill soon-pill">籌備中</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="coffee" id="coffee" aria-label="請江頭喝杯咖啡">
+    <div class="coffee-top">
+      <span class="coffee-badge">☕ BUY ME A COFFEE</span>
+      <span class="cup-bounce" id="cupEmoji" aria-hidden="true">☕</span>
+    </div>
+    <h2>請江頭喝杯咖啡！</h2>
+    <p>如果某篇筆記剛好幫你省下查資料或解 bug 的時間，歡迎請我喝杯咖啡，讓我更有動力繼續寫更多實用的分享～</p>
+
+    <div class="cup-choices" role="group" aria-label="選擇咖啡方案">
+      <button class="cup-opt active" type="button" data-emoji="☕" data-msg="一杯冰美式下肚，又有滿滿精神繼續寫筆記分享啦！">冰美式<span>NT$60</span></button>
+      <button class="cup-opt" type="button" data-emoji="🥛" data-msg="滑順拿鐵加持！祝你今天寫程式一路順暢沒 Bug～">燕麥拿鐵<span>NT$120</span></button>
+      <button class="cup-opt" type="button" data-emoji="🍰" data-msg="咖啡配點心太幸福了，會繼續整理更多實用筆記！">下午茶組<span>NT$200</span></button>
+      <button class="cup-opt" type="button" data-emoji="✨" data-msg="不管多少都是超暖的鼓勵，能幫上忙我就很開心了！">隨喜打氣<span>自訂</span></button>
+    </div>
+
+    <div class="cup-react" id="cupReact" aria-live="polite">一杯冰美式下肚，又有滿滿精神繼續寫筆記分享啦！</div>
+
+    <a class="coffee-btn" id="supportBtn" href="#coffee">☕ 咖啡贊助網址準備中</a>
+    <p class="coffee-note" id="supportNote">之後貼上贊助連結（如 Portaly / Buy Me a Coffee）就能直接請我喝咖啡囉！</p>
+  </section>
+
+  <footer>✨ 江頭的筆記小基地 · 一起寫程式、互相幫忙</footer>
+</main>
+
+<script>
+(() => {
+  // 之後只要把你的咖啡贊助網址填在這裡就會自動啟用！
+  const SUPPORT_URL = '';
+  if (SUPPORT_URL) {
+    const btn = document.getElementById('supportBtn');
+    const note = document.getElementById('supportNote');
+    btn.href = SUPPORT_URL;
+    btn.target = '_blank';
+    btn.rel = 'noopener';
+    btn.textContent = '☕ 前往請江頭喝杯咖啡';
+    note.textContent = '點擊前往贊助頁面，單次小額支持不續扣！';
+  }
+
+  // 可愛吉祥物互動語錄
+  const quips = [
+    '✨ 希望今天的筆記能幫你少踩一個坑！',
+    '🎉 解掉卡了好久的 Bug 最有成就感了！',
+    '📝 學到好用的解法就順手記下來分享～',
+    '☕ 累了就休息一下，喝杯咖啡再繼續！',
+    '🤝 一起在開發路上互相幫忙吧！'
+  ];
+  let qIdx = 0;
+  const mascotBtn = document.getElementById('mascotBtn');
+  const speech = document.getElementById('speechBubble');
+  mascotBtn.addEventListener('click', () => {
+    qIdx = (qIdx + 1) % quips.length;
+    speech.textContent = quips[qIdx];
+    mascotBtn.classList.remove('boing');
+    void mascotBtn.offsetWidth;
+    mascotBtn.classList.add('boing');
+  });
+
+  // 選擇咖啡互動反應
+  const opts = document.querySelectorAll('.cup-opt');
+  const react = document.getElementById('cupReact');
+  const cupEmoji = document.getElementById('cupEmoji');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      opts.forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+      react.textContent = opt.dataset.msg;
+      cupEmoji.textContent = opt.dataset.emoji;
+      cupEmoji.classList.remove('pop');
+      void cupEmoji.offsetWidth;
+      cupEmoji.classList.add('pop');
+      setTimeout(() => cupEmoji.classList.remove('pop'), 260);
+    });
+  });
+})();
+</script>
+</body>
+</html>
